@@ -164,6 +164,8 @@ android {
     }
     packaging {
         jniLibs {
+            // Extract compressed vendor libraries on install, including on 16 KB page devices.
+            useLegacyPackaging = true
             pickFirsts.addAll(
                 setOf(
                     "lib/x86/libc++_shared.so",
