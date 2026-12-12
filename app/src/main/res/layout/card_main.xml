@@ -9,137 +9,128 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="28dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@color/summer_panel"
     style="@style/Widget.Material3.CardView.Elevated"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"
-    app:strokeColor="@color/gray"
-    app:strokeWidth="2dp">
+    app:strokeColor="@color/summer_edge"
+    app:strokeWidth="1dp">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            tools:layout_editor_absoluteX="-28dp"
-            tools:layout_editor_absoluteY="0dp">
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="6dp">
 
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline2"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.95" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/serverText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="服务器：xx"
-                android:textSize="24sp"
-                app:layout_constraintStart_toStartOf="@+id/guideline6"
-                app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:id="@+id/serverText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/summer_ink"
+                    android:textSize="23sp"
+                    android:textStyle="bold"
+                    tools:text="应用宝 · QQ" />
 
-            <TextView
-                android:id="@+id/loginStateText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="登录状态："
-                app:layout_constraintStart_toStartOf="@+id/guideline6"
-                app:layout_constraintTop_toBottomOf="@+id/serverText" />
+                <TextView
+                    android:id="@+id/loginStateText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/summer_ink"
+                    android:textSize="15sp"
+                    android:layout_marginTop="6dp"
+                    tools:text="登录状态：未登录" />
 
+                <TextView
+                    android:id="@+id/sponsorStateText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/summer_ink"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    tools:text="赞助者状态" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/sponsorStateText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="赞助者状态：检查中..."
-                android:visibility="gone"
-                app:layout_constraintStart_toStartOf="@+id/guideline6"
-                app:layout_constraintTop_toBottomOf="@+id/loginStateText"
-                tools:visibility="visible" />
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:importantForAccessibility="noHideDescendants">
 
-            <androidx.constraintlayout.widget.Guideline
-                android:id="@+id/guideline6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.05" />
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminateTint="@color/summer_accent" />
 
-            <ProgressBar
-                android:id="@+id/progressBar"
-                style="?android:attr/progressBarStyle"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="16dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/guideline2"
-                app:layout_constraintTop_toTopOf="parent" />
+                <ImageView
+                    android:id="@+id/imageViewChecked"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="invisible"
+                    app:tint="@color/summer_accent" />
+            </FrameLayout>
 
             <ImageView
-                android:id="@+id/imageViewChecked"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/ic_baseline_check_circle_outline_24"
-                app:layout_constraintBottom_toBottomOf="@id/progressBar"
-                app:layout_constraintEnd_toEndOf="@+id/progressBar"
-                app:layout_constraintStart_toStartOf="@+id/progressBar"
-                app:layout_constraintTop_toTopOf="@+id/progressBar"
-                android:contentDescription="loading" />
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_baseline_chevron_right_24"
+                app:tint="@color/summer_ink" />
+        </LinearLayout>
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:contentDescription="@string/app_ver"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_baseline_chevron_right_24" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="8dp"
+            android:background="#30A074A9" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_card_1_action1"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/SummerToggle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
+                android:layout_weight="1"
                 android:text="@string/btn_server"
-                app:icon="@drawable/ic_baseline_storage_24"
-                app:iconGravity="textStart"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/btn_card_1_action2"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toStartOf="@+id/guideline6"
-                app:layout_constraintTop_toBottomOf="@+id/sponsorStateText" />
+                app:icon="@drawable/ic_baseline_storage_24" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_card_1_action2"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/SummerToggle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/btn_card_1_action1"
+                android:layout_weight="1"
                 android:text="@string/btn_auto_login"
-                app:icon="@drawable/ic_baseline_done_24"
-                app:layout_constraintBottom_toBottomOf="@+id/btn_card_1_action1"
-                app:layout_constraintEnd_toStartOf="@+id/btn_card_1_action3"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/btn_card_1_action1"
-                app:layout_constraintTop_toTopOf="@+id/btn_card_1_action1" />
+                app:icon="@drawable/ic_baseline_done_24" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_card_1_action3"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/SummerToggle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/btn_card_1_action1"
+                android:layout_weight="1"
                 android:text="@string/btn_auto_confirm"
-                app:icon="@drawable/ic_baseline_done_24"
-                app:layout_constraintBottom_toBottomOf="@+id/btn_card_1_action2"
-                app:layout_constraintStart_toEndOf="@+id/btn_card_1_action2"
-                app:layout_constraintTop_toTopOf="@+id/btn_card_1_action2" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
+                app:icon="@drawable/ic_baseline_done_24" />
+        </LinearLayout>
+    </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,84 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+  body { margin:0; background:linear-gradient(135deg,#f6dcde,#d6bce0 60%,#b7f9cf); }
+  canvas { display:block; width:100vw; height:100vh; }
+</style>
+<canvas></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', {alpha:false, antialias:false, depth:false});
+function shader(type, source) {
+    const result = gl.createShader(type);
+    gl.shaderSource(result, source);
+    gl.compileShader(result);
+    if (!gl.getShaderParameter(result, gl.COMPILE_STATUS)) {
+        throw Error(gl.getShaderInfoLog(result));
+    }
+    return result;
+}
+function paintGlass() {
+    const program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
+        out vec2 uv;
+        void main() {
+            uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+            gl_Position = vec4(uv * 2.0 - 1.0, 0., 1.);
+        }`));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
+        precision highp float;
+        in vec2 uv;
+        out vec4 pixel;
+        uniform float aspect;
+        const vec3 rose = vec3(246,220,222)/255.;
+        const vec3 mint = vec3(183,249,207)/255.;
+        const vec3 lilac = vec3(214,188,224)/255.;
+        const vec3 ember = vec3(219,48,87)/255.;
+        vec3 sky(vec2 p) {
+            vec3 color = mix(lilac, rose, smoothstep(.18,.95,p.y));
+            return mix(color,mint,1.-smoothstep(.05,.82,length(p-vec2(.04,.28))));
+        }
+        void main() {
+            vec2 p = uv;
+            vec3 color = sky(p);
+            // Curved, tapering flame shards with a refracting rim.
+            for (int i=0; i<4; i++) {
+                float layer = float(i);
+                float h = (p.y-.12-.085*layer)/(.84-.06*layer);
+                float center = .62+.115*layer+.36*h-.18*sin(5.*h+layer*.5);
+                float width = (.22-.036*layer)*max(0.,sin(3.14159*h));
+                float d = abs(p.x-center)-width;
+                float aa = max(fwidth(d),.001);
+                float mask = (1.-smoothstep(-aa,aa,d))*step(0.,h)*step(h,1.);
+                vec3 tint = mix(sky(p+vec2(.14,-.18)),ember,.07+.16*layer);
+                color = mix(color,tint,mask*.72);
+                color = mix(color,vec3(1.),mask*.85*exp(-abs(d)*100.));
+            }
+            vec2 lens = (p-vec2(.16,.08))*vec2(aspect,1.);
+            float edge = length(lens)-.22;
+            color = mix(color,sky(p+.12),.5*(1.-smoothstep(-.05,.0,edge)));
+            color += .16*exp(-abs(edge)*190.);
+            pixel = vec4(mix(color,vec3(1.),.18),1.);
+        }`));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const aspect = gl.getUniformLocation(program, 'aspect');
+    function draw() {
+        const scale = Math.min(1.5, 1100/Math.max(innerWidth,innerHeight));
+        canvas.width = Math.max(1, Math.round(innerWidth*scale));
+        canvas.height = Math.max(1, Math.round(innerHeight*scale));
+        gl.viewport(0,0,canvas.width,canvas.height);
+        gl.uniform1f(aspect,canvas.width/canvas.height);
+        gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    window.onresize = draw;
+    draw();
+}
+if (gl) {
+    canvas.addEventListener('webglcontextlost', event => event.preventDefault());
+    canvas.addEventListener('webglcontextrestored', paintGlass);
+    paintGlass();
+}
+</script>

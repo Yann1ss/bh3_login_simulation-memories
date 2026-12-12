@@ -1,0 +1,29 @@
+<resources>
+    <color name="summer_ink">#321D39</color>
+    <color name="summer_accent">#DB3057</color>
+    <color name="summer_panel">#BAFFFFFF</color>
+    <color name="summer_edge">#E0FFFFFF</color>
+    <style name="SummerAction" parent="Widget.Material3.Button">
+        <item name="android:minHeight">60dp</item>
+        <item name="android:textColor">@color/summer_ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="iconTint">@color/summer_ink</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="backgroundTint">@color/summer_panel</item>
+        <item name="strokeColor">@color/summer_edge</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+    <style name="SummerToggle" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/summer_ink</item>
+        <item name="iconTint">@color/summer_accent</item>
+        <item name="iconGravity">top</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconPadding">4dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

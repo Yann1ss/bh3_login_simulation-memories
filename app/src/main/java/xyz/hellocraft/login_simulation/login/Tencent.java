@@ -57,7 +57,6 @@ public class Tencent implements LoginImpl {
             super.handleMessage(msg);
             Bundle data = msg.getData();
             String feedback = data.getString("value");
-            Logger.d(TAG, "handleMessage: " + feedback);
 
             try {
                 JSONObject feedback_json = new JSONObject(feedback);
@@ -71,8 +70,8 @@ public class Tencent implements LoginImpl {
                     isLogin = true;
 
                 } else {
-                    Logger.w(TAG, "handleMessage: 登录失败：" + feedback);
-                    Log.makeToast("登录失败：" + feedback);
+                    Logger.w(TAG, "应用宝登录失败");
+                    Log.makeToast("应用宝登录失败，错误码：" + feedback_json.getInt("retcode"));
                     callback.onLoginFailed();
                     preferences.edit().clear().apply();
                 }
@@ -222,7 +221,6 @@ public class Tencent implements LoginImpl {
     public void login() {
         if (!getHooked()) {
             preferences = activity.getSharedPreferences("tencent_user_" + PreferenceManager.getDefaultSharedPreferences(activity).getInt("tencent_slot", 1), MODE_PRIVATE);
-            Logger.d(TAG, "loading " + preferences.getString("username", "oldCache"));
 
             if (!Objects.equals(preferences.getString("openkey", ""), "")) {
 
